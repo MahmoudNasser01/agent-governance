@@ -1,0 +1,12 @@
+# What developer machines may reach, over https with an automatic certificate.
+# Everything else on the API (the admin endpoints the dashboard uses, and
+# Django's own admin) is answered with 404 from outside.
+{$PUBLIC_HOST} {
+	@client path /api/client/* /simple/* /download/* /healthz
+	handle @client {
+		reverse_proxy api:8000
+	}
+	handle {
+		respond 404
+	}
+}

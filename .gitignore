@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+server/db.sqlite3
+
+# Node
+node_modules/
+dashboard/.next/
+dashboard/next-env.d.ts
+*.tsbuildinfo
+
+# Local settings and secrets
+.env
+.env.local
+dashboard/.env.local
+
+# Created by start.sh
+.first-invite.txt
+api.log
+dashboard.log
+.control/
+
+# Your organisation's own content stays out of the public repository
+content/skills/
+content/connectors.json
+content/demo_team.json

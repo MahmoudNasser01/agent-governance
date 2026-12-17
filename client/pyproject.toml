@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agov"
+version = "0.3.0"
+description = "Governance client for AI coding agents: local rule checks and activity reporting."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+agov = "agov.cli:main"
+
+[tool.setuptools]
+packages = ["agov"]

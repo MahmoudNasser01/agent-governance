@@ -1,0 +1,5 @@
+-r requirements-base.txt
+# Postgres, for DATABASE_URL
+psycopg[binary]>=3.1
+# The production web server (see docs/DEPLOY.md)
+gunicorn>=22

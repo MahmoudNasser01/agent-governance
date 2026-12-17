@@ -1,0 +1,23 @@
+[
+  {
+    "name": "linear",
+    "url": "https://mcp.linear.app/mcp",
+    "transport": "http",
+    "description": "Issues and projects. Sign in with OAuth.",
+    "enabled": true
+  },
+  {
+    "name": "notion",
+    "url": "https://mcp.notion.com/mcp",
+    "transport": "http",
+    "description": "Team documentation. Sign in with OAuth.",
+    "enabled": true
+  },
+  {
+    "name": "sentry",
+    "url": "https://mcp.sentry.dev/mcp",
+    "transport": "http",
+    "description": "Errors and performance. Sign in with OAuth.",
+    "enabled": false
+  }
+]

@@ -1,0 +1,63 @@
+# One host, everything in containers. Copy .env.example to .env and fill it in first.
+# See docs/DEPLOY.md.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agov
+      POSTGRES_USER: agov
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agov -d agov"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:?set ADMIN_API_TOKEN in .env}
+      DJANGO_ALLOWED_HOSTS: api,localhost,${PUBLIC_HOST:?set PUBLIC_HOST in .env}
+      DATABASE_URL: postgres://agov:${POSTGRES_PASSWORD}@db:5432/agov
+
+  dashboard:
+    build: dashboard
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:8000
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN}
+    ports:
+      # Only this host can open the dashboard. It has no sign-in of its own:
+      # reach it through an SSH tunnel, a VPN, or a sign-in proxy. Never publish it.
+      - "127.0.0.1:3000:3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  db-data:
+  caddy-data:
